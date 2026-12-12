@@ -1,5 +1,6 @@
 package com.example.counterapplication
 
+import android.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -24,10 +25,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.graphics.toColor
 import com.example.counterapplication.ui.theme.CounterApplicationTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.time.delay
+import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,11 +73,15 @@ fun CounterScreen(modifier: Modifier = Modifier, name: String) {
         )
 
         Button(onClick = {
+
             count++  // увеличение счетчика
 
             // Если каждое пятое нажатие...
             if (count % 5 == 0) {
-                backgroundColor = Color.Yellow   // жёлтый фон
+                backgroundColor =  Color(
+                    Random.nextInt(256),
+                    Random.nextInt(256),
+                    Random.nextInt(256))   // жёлтый фон
 
                 // Запуск корутины: подождать 0.5 секунды и вернуть белый фон
                 scope.launch {
